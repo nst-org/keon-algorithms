@@ -119,6 +119,9 @@ def valid_solution_set(board: list[list[int]]) -> bool:
         ...          [3,4,5,2,8,6,1,7,9]]
         >>> valid_solution_set(board)
         True
+        >>> board[0][0] = board[0][1]  # Create a duplicate in the first row.
+        >>> valid_solution_set(board)
+        False
     """
     valid = set(range(1, 10))
 
