@@ -43,10 +43,10 @@ def find_words(board: list[list[str]], words: list[str]) -> list[str]:
         current_node["#"] = "#"
 
     found: set[str] = set()
-    used = [[False] * len(board[0]) for _ in range(len(board))] if board else []
+    used = [[False] * len(row) for row in board]
 
     for row in range(len(board)):
-        for col in range(len(board[0])):
+        for col in range(len(board[row])):
             _backtrack(board, row, col, trie, "", used, found)
 
     return list(found)
@@ -65,7 +65,7 @@ def _backtrack(
     if "#" in trie:
         found.add(prefix)
 
-    if row < 0 or row >= len(board) or col < 0 or col >= len(board[0]):
+    if row < 0 or row >= len(board) or col < 0 or col >= len(board[row]):
         return
 
     if not used[row][col] and board[row][col] in trie:
