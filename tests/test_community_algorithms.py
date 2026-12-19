@@ -91,8 +91,11 @@ class TestGrayCode(unittest.TestCase):
         codes = gray_code(4)
         for i in range(len(codes) - 1):
             xor = codes[i] ^ codes[i + 1]
-            self.assertTrue(xor & (xor - 1) == 0)  # power of 2
 
+        # XOR shows which bits are different between two numbers.
+        # A power of 2 has only one bit set to 1.
+        # This checks that only one bit changes between neighbouring Gray codes.
+        self.assertTrue(xor & (xor - 1) == 0)
     def test_gray_to_binary_roundtrip(self):
         for n in range(16):
             gray = n ^ (n >> 1)
