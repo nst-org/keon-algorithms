@@ -58,7 +58,11 @@ def n_sum(
         return a == b
 
     def _n_sum_inner(n: int, nums: list[Any], target: Any) -> list[list[Any]]:
-        if n == 2:
+        if n == 1:
+            return _union(
+        [[num] for num in nums if compare_closure(num, target) == 0]
+    )
+        elif n == 2:
             results = _two_sum(nums, target)
         else:
             results = []
