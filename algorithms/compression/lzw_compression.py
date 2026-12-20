@@ -97,7 +97,7 @@ def lzw_decode(encoded: list[int], initial_dictionary: dict[int, str]) -> str:
         return ""
 
     codes_to_strings = dict(initial_dictionary)
-    next_code = max(codes_to_strings.keys()) + 1
+    next_code = max(codes_to_strings.keys(), default=-1) + 1
     decoded: str = ""
     previous: str = ""
 

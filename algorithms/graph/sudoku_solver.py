@@ -65,8 +65,11 @@ class Sudoku:
     def solve(self) -> bool:
         """Attempt to solve the board in place.
 
+        The solver selects the empty cell with the fewest
+        possible values to reduce unnecessary attempts.
+
         Returns:
-            True if a solution was found.
+        True if a solution was found.
         """
         if len(self.val) == 0:
             return True
