@@ -66,7 +66,7 @@ class TestPermuteAndAnagram(unittest.TestCase):
         for i in range(len(perms)):
             self.assertEqual(perms[i], next(it))
 
-    def test_angram(self):
+    def test_anagram(self):
         self.assertTrue(anagram("apple", "pleap"))
         self.assertFalse(anagram("apple", "cherry"))
 
